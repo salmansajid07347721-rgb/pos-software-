@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Rehman San Gar POS</title>
+<style>
+body{font-family:Arial;background:#f4f4f4}
+.container{max-width:800px;margin:auto;background:#fff;padding:15px}
+h1{text-align:center}
+input{padding:6px;width:100%;margin:4px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+table,th,td{border:1px solid #000}
+th,td{text-align:center;padding:6px}
+.total{font-size:20px;font-weight:bold;text-align:right}
+button{padding:10px;width:100%;margin-top:5px;font-size:16px}
+@media print{
+button,input{display:none}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Rehman San Gar</h1>
+<p style="text-align:center">
+Rail Bazar Road, Near Dr Shamash Abdul Hakim<br>
+📞 0311-7812708
+</p>
+
+<input id="customer" placeholder="Customer Name (Tab)">
+<input id="item" placeholder="Item Name">
+<input id="price" placeholder="Price">
+<input id="qty" placeholder="Quantity" value="1">
+
+<table id="bill">
+<tr>
+<th>#</th><th>Item</th><th>Qty</th><th>Price</th><th>Total</th>
+</tr>
+</table>
+
+<div class="total">Grand Total: Rs <span id="grand">0</span></div>
+
+<button onclick="printBill()">🖨️ Print / PDF (F4)</button>
+<button onclick="newBill()">🧾 New Bill (F2)</button>
+</div>
+
+<script>
+let count=0, grand=0;
+
+document.addEventListener("keydown",function(e){
+if(e.key=="Enter"){addItem()}
+if(e.key=="F4"){printBill()}
+if(e.key=="F2"){newBill()}
+});
+
+function addItem(){
+let item=item.value;
+let price=parseFloat(price.value);
+let qty=parseInt(qty.value);
+if(!item||!price)return;
+let total=price*qty;
+count++; grand+=total;
+
+let row=bill.insertRow();
+row.innerHTML=`<td>${count}</td><td>${item}</td><td>${qty}</td><td>${price}</td><td>${total}</td>`;
+document.getElementById("grand").innerText=grand;
+
+document.getElementById("item").value="";
+document.getElementById("price").value="";
+document.getElementById("qty").value=1;
+document.getElementById("item").focus();
+}
+
+function printBill(){
+window.print();
+}
+
+function newBill(){
+location.reload();
+}
+</script>
+</body>
+</html>
